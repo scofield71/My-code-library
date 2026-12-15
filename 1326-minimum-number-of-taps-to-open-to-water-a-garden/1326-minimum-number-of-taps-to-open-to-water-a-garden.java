@@ -1,22 +1,28 @@
 class Solution {
     public int minTaps(int n, int[] ranges) {
-        int[] jumpArray = new int[n+1];
+        int[] arr = new int[n+1];
+        for (int i=0;i<=n;i++) arr[i]=0;
         for (int i=0;i<ranges.length;i++) {
-            int min = Math.max(0,i-ranges[i]);
-            int max = Math.min(n,i+ranges[i]);
-            jumpArray[min] = Math.max(max,jumpArray[min]);
+            int start = Math.max(0,i-ranges[i]);
+            int end = Math.min(n,i+ranges[i]);
+            arr[start] = Math.max(arr[start],end);
         }
-        int jumps = 0;
-        int curNdx = 0;
-        int maxReach = 0;
-        for (int i=0;i<jumpArray.length;i++) {
-            if (maxReach<i) return -1;
-            maxReach = Math.max(maxReach,jumpArray[i]);
-            if (curNdx==i && curNdx!=jumpArray.length-1) {
-                curNdx = maxReach;
-                jumps++;
+        // for(int i=0;i<=n;i++) System.out.print(arr[i] + " ");
+        // System.out.print("\n");
+        int maxTaps = 0;
+        int maxValue = 0;
+        int curReach = 0;
+        for(int i=0;i<=n;i++) {
+            if (curReach>=i) {
+                maxValue = Math.max(maxValue,arr[i]);
+            } else if (maxValue>=i){
+                maxTaps++;
+                curReach = maxValue;
+                maxValue = Math.max(maxValue,arr[i]);
+            } else {
+                return -1;
             }
         }
-        return jumps;
+        return maxTaps;
     }
 }
